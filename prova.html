@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sito di prova - Interfaccia Intituitive</title>
+        <mate name="description" content="Pagina di test con interfaccia moderna, pulita e reattiva." />
+        <style>
+            :root{
+                --bg:#0f1724; /* dark slate */
+                --card: #0b1220;
+                --muted: #94a3b8;
+                --accent: #7c3aed; /* violet */
+                --glass: rgba(255,255,255,0.04);
+                --radius: 14px;
+                --gap: 18px;
+                --fw-regular: 400;
+                --fw-bold: 700;
+            }
+            *{box-sizing: border-box}
+            html,body{height: 100%}
+            body{
+                margin: 0;
+                font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe Ui", Roboto, "Helvetica Neue", Arial;
+                background: linear-gradient(180deg, #071126 0%, #071127 60%);
+                color: #e6eef8;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                padding: 30px;
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+            }
+
+            .container{
+                width: 100%
+                max-width: 1100px;
+                background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+                border-radius: 20px;
+                padding: 28px;
+                box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+                backdrop-filter: blur(6px) saturate(120%);
+                border: 1px solid rgba(255,255,255,0.03);
+            }
+
+            header{display: flex; align-items: center; gap: 18px; margin-bottom: 18px}
+            .logo{
+                width: 64px; height: 64px; border-radius: 12px; background: linear-gradient(135deg,var(--accent), #06b6d4);
+                display: flex; align-items: center; justify-content: center; font-weight: 700; font-size:20px; color: white; box-shadow: 0 6px 18px rgba(124, 58, 237, 0.18)
+            }
+            .brand h1{font-size: 20px; margin: 0}
+            .brand p{margin: 0; color: var(--muted); font-size: 13px}
+
+            .top-controls{margin-left: auto; display: flex; gap: 10px; align-items: center}
+            .btn{background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.03); padding: 10px 14px; border-radius: 12px; cursor: pointer; font-weight: 600}
+
+            .grid{display: grid; grid-template-columns: 1fr 360px; gap: var(--gap)}
+
+            /* Left: main */
+            .card{background: linear-gradient(180deg, rgba(255,25,255,0.015), rgba(255,255,255,0.01)); padding: 18px; border-radius: var(--radius); border: 1px solid rgba(255, 255, 255, 0.03)}
+
+            .hero{display: flex; flex-direction: column; gap: 12px};
+            .hero h2{margin: 0; font-size: 22px}
+            .hero p{margin: 0; color: var(--muted)}
+
+            .controls{display: flex; gap: 10px; margin-top: 12px}
+            .input{flex: 1; padding: 12px; border-radius: 10px; border: none; background: rgba(255, 255, 255, 0.02); color: inherit}
+
+            /* features */
+            .features{display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 12px; margin-top: 16px}
+            .feature{padding: 14px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); border: 1px solid rgba(255, 255, 255, 0.02)}
+            .feature h3{margin: 0 0 6px 0; font-size: 15px}
+            .feature p{margin: 0; color: var(--muted); font-size: 13px}
+
+            /* Right: sidebar */
+            .sidebar{display: flex-direction: column; gap: 12px}
+            .stat{display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 10px; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));}
+            .stat strong{font-size: 18px}
+            .small{font-size: 12px; color: var(--muted)}
+
+            /* action area */
+            .actions{display: flex; gap: 10px; margin-top: 12px}
+            .primary{background: linear-gradient(90deg, var(--accent), #06b6d4); color: #021024; border: none; padding: 12px 16px; border-radius: 12px; font-weight: 700; cursor: pointer}
+            .ghost{background: transparent; border: 1px solid rgba(255, 255, 255, 0.06); padding: 10px 14px; border-radius: 12px; cursor: pointer}
+
+            footer{margin-top: 18px; color: var(--muted); font-size: 13px; text-align: center}
+
+            /* responsive */
+            @media (max-width: 900px){
+                .grid{grid-template-columns: 1fr}
+                body{padding: 18px}
+            }
+
+            /* subtle animations */
+            .btn, .primary, .ghost{transition: transform .12s ease, box-shadow .12s ease}
+            .btn:active, .primary:active, .ghost:active{transform: translateY(1px)}
+
+            /* modal */ 
+            .modal-backdrop{position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; align-items: center; justify-content: center}
+            .modal{background: linear-gradient(180deg, #071227, #041221); padding: 18px; border-radius: 16px; min-width: 320px; border: 1px solid rgba(255, 255, 255, 0.03)}
+
+
+            /* small helpers */
+            .chip{padding: 6px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.02); font-size: 12px}
+            a{color: inherit; text-decoration: none}
+
+            </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="logo">SP</div>
+                <div class="brand">
+                    <h1>Sito di prova</h1>
+                    <p>Interfaccia moderna · pulita · intuitiva</p>
+                </div>
+
+                <div class="top-controls">
+                    <div class="chip" id="themeChip">Tema: Scuro</div>
+                    <button class="btn" id="openModal">Apri anteprima</button>
+                </div>
+            </header>
+
+            <main class="grid">
+                <section>
+                    <div class="card hero">
+                        <h2>Benvenuto - prova l'interfaccia</h2>
+                        <p>Questa pagina è pensata come base veloce per testare componenti UI, layout e micro-interazioni.</p>
+
+                        <div class="controls">
+                            <input class="input" id="demoInput" placeholder="Scrivi qualcosa per provare...">
+                            <button class="primary" id="showToast">Mostra</button>
+                            <button class="ghost" id="clearInput">Pulisci</button>
+                        </div>
+
+                        <div class="features" style="margin-top: 16px">
+                            <div class="feature">
+                                <h3>Design reattivo</h3>
+                                <p>Si adatta automaticamente a dekstop e mobile.</p>
+                            </div>
+                            <div class="feature">
+                                <h3>Componenti riutilizzabili</h3>
+                                <p>Card, bottoni, modali e input già pronti.</p>
+                            </div>
+                            <div class="feature">
+                                <h3>Tema chiaro/scuro</h3>
+                                <p>Toggle semplice per cambiare atmosfera.</p>
+                            </div>
+                            <div class="feature">
+                                <h3>Accessibilità</h3>
+                                <p>Contrasto curato e focus visibili per la navigazione da tastiera.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="card" style="margin-top: 12px">
+                        <h3 style="margin: 0 0 8px 0">Form di contatto (demp)</h3>
+                        <form onsubmit="event.preventDefault(); alert('Invio simulato!')">
+                            <div style="display: flex; gap: 8px; margin-bottom: 8px">
+                                <input class="input" placeholder="Nome" required>
+                                <input class="input" placeholder="Email" required>
+                            </div>
+                            <textarea class="input" placeholder="Messaggio" style="height: 96px; resize: vertical"></textarea>
+                            <div style="display: flex; justify-content: flex-end; margin-top: 10px">
+                                <button class="primary" type="submit">Invia</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <aside class="sidebar">
+                    <div class="card stat">
+                        <div>
+                            <div class="small">Visite oggi</div>
+                            <strong id="visits">1,234</strong>
+                        </div>
+                        <div class="chip">Live</div>
+                    </div>
+
+                    <div class="card stat">
+                        <div>
+                            <div class="small">Ultima attività</div>
+                            <strong id="lastAct">5 minuti fa</strong>
+                        </div>
+                        
+                        <div class="small">Utenti attivi: <strong id="active">23</strong></div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin: 0 0 8px 0">Azioni rapide</h3>
+                        <div class="actions">
+                            <button class="primary" id="demoAction">Azione</button>
+                            <button class="ghost" id="openLink">Link</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin: 0 0 8px 0">Suggerimenti</h3>
+                        <ul style="margin: 0; padding-left: 18px; color: var(--muted)">
+                            <li>Personalizza colori e font</li>
+                            <li>Aggiungi animazioni micro-interattive</li>
+                            <li>Collega un backend per dati reali</li>
+                        </ul>
+                    </div>
+
+                </aside>
+            </main>
+            
+            <footer>
+                Creato per test · prova a cambiare dimensione finestra o a premere i pulsanti.
+            </footer>
+        </div>
+
+        <!-- Modal -->
+         <div class="modal-backdrop" id="modal">
+            <div class="modal">
+                <h3 style="margin: 0 0 8px 0">Anteprima rapida</h3>
+                <p style="margin: 0 0 12px; color: var(--muted)">Questa è una finestra modale dimostrativa. Puoi chiuderla con il tasto sotto.</p>
+                <div style="display: flex; justify-content: flex-end; gap: 8px">
+                    <button class="ghost" id="closeModal">Chiudi</button>
+                    <button class="primary" id="modalAction">Fatto</button>
+                </div>
+            </div>
+         </div>
+
+         <script>
+            // small interactive script
+            const openModal = document.getElementById('openModal');
+            const modal = document.getElementById('modal');
+            const closeModal = document.getElementById('closeModal');
+            openModel.addEventListener('click', ()=> modal.style.display='flex');
+            closeModal.addEventListener('click', ()=> modal.style.display='none');
+            modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.style.display='none' });
+
+            // input demo 
+            const input = document.getElementById('demoInput');
+            document.getElementById('showToast').addEventListener('click' ()=>{
+                const val = input.value.trim();
+                if(!val) return alert('Scrivi qualcosa prima.');
+                alert('Hai scritto: '+ val);
+            });
+            document.getElementById('clearInput').addEventListener('click', ()=> input.value='');
+
+            // theme toggle (simple)
+            const themeChip = document.getElementById('themeChip');
+            let dark = true;
+            themeChip.addEventListener('click', ()=>{
+                dark = !dark;
+                if(!dark){
+                    document.documentElement.style.setProperty('--bg','#f7fafc');
+                    document.documentElement.style.setProperty('--card','#ffffff');
+                    document.body.style.background = 'linear-gradient(180deg, #f8fafc, #e6eef8)';
+                    document.body.style.color = '#01226';
+                    themeChip.textContent = 'Tema: Chiaro';
+                } else {
+                    document.documentElement.style.removeProperty('--bg');
+                    document.documentElement.style.removeProperty('--card');
+                    document.body.style.background = 'linear-gradient(180deg, #071126 0%, #071727 60%)';
+                    document.body.style.color = '#e6eef8';
+                    themeChip.textContent = 'Tema: Scuro';
+                }
+            });
+
+            // small dynamic counters (demo)
+            const visits = document.getElementById('visits');
+            const acrive = document.getElementById('active');
+            let v = 1234, a=23;
+            setInterval(()=>{
+                v + = Math.floor(Math.random()*3);
+                a = Math.max(1, Math.min(120, a + Math.floor(Math.random()*3)-1));
+                visits.textContent = v.toLocaleString();
+                active.textContent = a;
+                const minutes = Math.floor(Math.random()*59)+1;
+                document.getElementById('lastAct').textContent = minutes + 'minuti fa';
+            }, 3000);
+
+            // extra demo 
+            document.gestElementByld('openLink').addEventListener('click', ()=>{
+                alert('Questo aprirebbe un link reale di un sito in produzione.');
+            });
+            document.getElementById('demoAction').addEventListener('click' ()=> {
+                alert('Azione eseguita!');
+            });
+            </script>
+    </body>
+</html>
